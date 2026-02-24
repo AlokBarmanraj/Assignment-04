@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ASSIGNMENT-04</title>
     <!-- TailwindCss CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- google font -->
@@ -26,309 +26,299 @@
         <div class="grid grid-cols-3 pt-5 space-x-3">
             <div class="bg-white p-5 rounded-lg">
                 <h4 class="text-xl font-bold">Total</h4>
-                <p class="text-2xl font-bold">0</p>
+                <p id="total-counter" class="text-2xl font-bold">0</p>
             </div>
+
             <div class="bg-white p-5 rounded-lg">
                 <h4 class="text-xl font-bold">Interview</h4>
-                <p class="text-2xl font-bold text-green-500">0</p>
+                <p id="interview-counter" class="text-2xl font-bold text-green-500">0</p>
             </div>
+
             <div class="bg-white p-5 rounded-lg">
                 <h4 class="text-xl font-bold">Rejected</h4>
-                <p class="text-2xl font-bold text-red-500">0</p>
+                <p id="rejected-counter" class="text-2xl font-bold text-red-500">0</p>
             </div>
         </div>
     </header>
 
+
     <hr class="w-9/12 mx-auto mt-9 text-slate-400">
 
 
-    <!-- Available Jobs -->
-    <section class="w-9/12 mx-auto mt-9">
+        <!-- Available Jobs -->
+        <section class="w-9/12 mx-auto mt-9">
         <div class="flex justify-between">
             <h2 class="text-2xl font-bold">Available Jobs</h2>
-            <h2 class="text-2xl font-bold"><span>0</span> Jobs</h2>
+            <h2 class="text-2xl font-bold"><span id="job-counter">0</span> Jobs</h2>
         </div>
-    </section>
+        </section>
 
 
-    <!-- button section -->
-    <section class="w-9/12 mx-auto mt-9 space-x-2">
-        <button class="text-1xl font-bold text-white py-3 px-9 bg-blue-500 rounded-lg cursor-pointer">All</button>
-        <button class="text-1xl font-bold py-3 px-5 bg-white rounded-lg cursor-pointer">Interview</button>
-        <button class="text-1xl font-bold py-3 px-5 bg-white rounded-lg cursor-pointer">Rejected</button>
-    </section>
+    <main class="w-9/12 mx-auto space-y-9">    
+        <!-- button section -->
+        <section class="space-x-2">
+        <button onclick="buttonToggleStyle('all-job-button')" id="all-job-button" class="text-1xl font-bold text-white py-3 px-9 bg-blue-500 rounded-lg cursor-pointer">All</button>
+
+        <button onclick="buttonToggleStyle('interview-job-button')" id="interview-job-button" class="text-1xl font-bold text-black py-3 px-5 bg-white rounded-lg cursor-pointer">Interview</button>
+
+        <button onclick="buttonToggleStyle('rejected-job-button')" id="rejected-job-button" class="text-1xl font-bold text-black py-3 px-5 bg-white rounded-lg cursor-pointer">Rejected</button>
+        </section>
+
+        <!-- filtering -->
+        <section id="filtering-section" class="hidden space-y-5">
+
+        </section>
+
+        <!-- NO Available Job-->
+        <section id="no-available-job" class="hidden">
+            <div class="text-center p-40 bg-white rounded-lg">
+                <img class="mx-auto" src="images/jobs.png" alt="">
+                <h2 class="text-xl font-bold">No Jobs Available</h2>
+                <p class="text-slate-500">Check back soon for new job opportunities</p>
+            </div>
+        </section>
 
 
-    <!-- Jobs Card Section -->
-     <section class="w-9/12 mx-auto mt-9 space-y-5">
-        <!-- Mobile First Crop -->
-        <div class="p-5 bg-white rounded-lg">
+        <!-- Jobs Card Section -->
+        <section id="jobs-all-card" class=" mb-10 space-y-5">
+
+
+            <!-- 1- Mobile First Crop -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">Mobile First Crop</h2>
+                    <p class="cardReact text-slate-500">React Native Developer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
-        
-        <div class="p-5 bg-white rounded-lg">
+            </div>
+
+
+            <!-- 2- WebFlow Agency -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">WebFlow Agency</h2>
+                    <p class="cardReact text-slate-500">Web Designer & Developer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">Los Angeles,Ca . Part-time . $80,000 - $120,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Create Stunning Web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
+            </div>
 
 
-        <div class="p-5 bg-white rounded-lg">
+            <!-- 3- Data Viz Solutions -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">Data Viz Solutions</h2>
+                    <p class="cardReact text-slate-500">Data Visualization Specialist</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">Boston, Ma . Full-time . $125,000 - $165,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Transform complex data into compelling visualization. Required skills:D3.js React and strong analytical thinking.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
+            </div>
 
 
-        <div class="p-5 bg-white rounded-lg">
+            <!-- 4- Could First Inc -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">Could First Inc</h2>
+                    <p class="cardReact text-slate-500">Backend Developer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">Seattle, WA . Full-time . $140,000 - $190,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOpes practices and could infrastructure.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
+            </div>
 
 
-        <div class="p-5 bg-white rounded-lg">
+            <!-- 5- Innovation Labs -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">Innovation Labs</h2>
+                    <p class="cardReact text-slate-500">UI/UX Engineer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">Austin, TX . Full-time . $110,000 - $150,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Create beautiful and functional user interfaces for our suite of products. strong design skills and frontend development expertise required.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
+            </div>
 
 
-        <div class="p-5 bg-white rounded-lg">
+            <!-- 6- Mega Crop Solutions -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">Mega Crop Solutions</h2>
+                    <p class="cardReact text-slate-500">JavaScript Developer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">New York, NY . Full-time . $130,000 - $170,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Build enterprise applications with JavaScript and modern framework. We offer competitive compensation health insurance and professional development opportunities.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
+            </div>
 
 
-        <div class="p-5 bg-white rounded-lg">
+            <!-- 7- Startup XYZ -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">Startup XYZ</h2>
+                    <p class="cardReact text-slate-500">Full Stack Engineer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">Remote . Full-time . $120,000 - $160,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">Join our fast-going startup and work on our core platform. Experience with Node.Js and React required. Great benefits and equity package included.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
+            </div>
 
 
-        <div class="p-5 bg-white rounded-lg">
+            <!-- 8- TechCrop Industries -->
+            <div class="jobs-card p-5 bg-white rounded-lg">
             <!-- card header -->
             <div class="flex justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
+                    <h2 class="cardName text-2xl font-bold">TechCrop Industries</h2>
+                    <p class="cardReact text-slate-500">Senor Fronted Developer</p>
                 </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <button class="delete-btn w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
+            <p class="cardRemote pt-5 text-slate-500">San Francisco, CA . Full-time . $130,000 - $175,000</p>
 
             <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">Not Applied</p>
 
             <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
+            <p class="cardBuild pt-2 text-slate-500">We are locking for an experienced Fronted Developer to build scalable web applications using React and TypeScript. You will work with a talented team or cutting-edge projects.</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
             </div>
-        </div>
-
-
-        <div class="p-5 bg-white rounded-lg">
-            <!-- card header -->
-            <div class="flex justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
-                </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
             </div>
 
-            <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
-
-            <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
-
-            <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
-
-            <!-- card button -->
-            <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
-            </div>
-        </div>
+        </section>
+    </main>
 
 
-        <div class="p-5 bg-white rounded-lg">
-            <!-- card header -->
-            <div class="flex justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold">Mobile First Crop</h2>
-                    <p class="text-slate-500">React Native Developer</p>
-                </div>
-                <button class="w-10 h-10 bg-slate-200 rounded-full cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
-            </div>
 
-            <!-- card paragraph -->
-            <p class="pt-5 text-slate-500">Remote . Full-time . $130,000 - $175,000</p>
-
-            <!-- card button -->
-            <button class="text-1xl font-bold py-3 px-4 mt-5 bg-slate-200 rounded-lg cursor-pointer">Not Applied</button>
-
-            <!-- card paragraph -->
-            <p class="pt-2 text-slate-500">Build cross platform mobile applications using React Native. Work on products used by millions of users worldwide</p>
-
-            <!-- card button -->
-            <div class="mt-5 space-x-2">
-                <button class="text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
-                <button class="text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
-            </div>
-        </div>
-     </section>
+     <script src="script.js"></script>
 </body>
 </html>
