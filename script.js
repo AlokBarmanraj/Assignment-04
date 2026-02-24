@@ -112,7 +112,7 @@ mainContainer.addEventListener("click", function(event){
    const cardReact = parentNode.querySelector(".cardReact").innerText;
    const cardRemote = parentNode.querySelector(".cardRemote").innerText;
 
-   const cardNotApplied = parentNode.querySelector(".cardNotApplied").innerHTML=`<button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>`;
+   const cardNotApplied = parentNode.querySelector(".cardNotApplied").innerHTML=`<button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg border-2 border-green-500">INTERVIEW</button>`;
    const cardBuild = parentNode.querySelector(".cardBuild").innerText;
 
    
@@ -152,7 +152,7 @@ mainContainer.addEventListener("click", function(event){
    const cardReact = parentNode.querySelector(".cardReact").innerText;
    const cardRemote = parentNode.querySelector(".cardRemote").innerText;
 
-   const cardNotApplied = parentNode.querySelector(".cardNotApplied").innerHTML=`<button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">REJECTED</button>`;
+   const cardNotApplied = parentNode.querySelector(".cardNotApplied").innerHTML=`<button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg border-2 border-green-500">REJECTED</button>`;
    const cardBuild = parentNode.querySelector(".cardBuild").innerText;
 
    
@@ -206,17 +206,17 @@ function renderInterview(){
             <!-- card paragraph -->
             <p class="cardRemote pt-5 text-slate-500">${interview.cardRemote}</p>
 
-            <!-- card button -->
-            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">${interview.cardNotApplied}</p>
+            <!-- card Not Applied button -->
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg">${interview.cardNotApplied}</p>
 
             <!-- card paragraph -->
             <p class="cardBuild pt-2 text-slate-500">${interview.cardBuild}</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500 hover:bg-green-200">INTERVIEW</button>
 
-                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500 hover:bg-red-200">REJECTED</button>
             </div>
         `
         filteringSection.appendChild(div)
@@ -250,17 +250,17 @@ function renderRejected(){
             <!-- card paragraph -->
             <p class="cardRemote pt-5 text-slate-500">${rejected.cardRemote}</p>
 
-            <!-- card button -->
-            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg cursor-pointer">${rejected.cardNotApplied}</p>
+            <!-- card Not Applied button -->
+            <p class="cardNotApplied text-1xl font-bold  mt-5 rounded-lg">${rejected.cardNotApplied}</p>
 
             <!-- card paragraph -->
             <p class="cardBuild pt-2 text-slate-500">${rejected.cardBuild}</p>
 
             <!-- card button -->
             <div class="mt-5 space-x-2">
-                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500">INTERVIEW</button>
+                <button class="interview-btn text-1xl font-bold text-green-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-green-500 hover:bg-green-200">INTERVIEW</button>
 
-                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500">REJECTED</button>
+                <button class="rejected-btn text-1xl font-bold text-red-500 py-3 px-5 bg-white rounded-lg cursor-pointer border-2 border-red-500 hover:bg-red-200">REJECTED</button>
             </div>
         `
         filteringSection.appendChild(div)
